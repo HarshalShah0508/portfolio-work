@@ -22,9 +22,15 @@ async function grab(route, { width, height }) {
   ]);
   await page.goto(`${BASE}${route}`, { waitUntil: "networkidle0" });
   await page.evaluate(() => document.fonts.ready);
-  const buf = await page.screenshot({ encoding: "base64" });
+  // JPEG rather than PNG: these screenshots are the whole weight of the
+  // PDF, and Fiverr caps gallery documents at 2 MB.
+  const buf = await page.screenshot({
+    encoding: "base64",
+    type: "jpeg",
+    quality: 82,
+  });
   await page.close();
-  return `data:image/png;base64,${buf}`;
+  return `data:image/jpeg;base64,${buf}`;
 }
 
 console.log("capturing…");
