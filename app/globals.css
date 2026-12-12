@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ---------------------------------------------------------------------------
+   Theming contract
+
+   Every concept renders inside a wrapper that redefines the variables below.
+   The shared primitives in components/ui only ever reference these semantic
+   tokens, which is what lets one set of components render three very
+   different-looking landing pages.
+--------------------------------------------------------------------------- */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+
+  --radius-card: var(--card-radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f6f7;
+  --line: #e5e5e7;
+  --ink: #111113;
+  --muted: #6b6b73;
+  --accent: #111113;
+  --accent-2: #111113;
+  --on-accent: #ffffff;
+  --card-radius: 1rem;
+}
+
+/* Pulsegrid — dark, technical, violet and cyan */
+.theme-pulsegrid {
+  --bg: #07070b;
+  --surface: #0e0e16;
+  --surface-2: #14141f;
+  --line: #22222f;
+  --ink: #f2f2f7;
+  --muted: #9494ab;
+  --accent: #6b3ff0;
+  --accent-2: #2fd4c8;
+  --on-accent: #ffffff;
+  --card-radius: 0.875rem;
+  color-scheme: dark;
+}
+
+/* Ledgerly — light, warm, calm, trust-forward */
+.theme-ledgerly {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f3f1ec;
+  --line: #e4e0d7;
+  --ink: #18201c;
+  --muted: #5d6555;
+  --accent: #1f6b4a;
+  --accent-2: #7d610f;
+  --on-accent: #ffffff;
+  --card-radius: 1.25rem;
+  color-scheme: light;
+}
+
+/* Draftwise — bold, high contrast, oversized type */
+.theme-draftwise {
+  --bg: #0d0b08;
+  --surface: #171310;
+  --surface-2: #1f1a15;
+  --line: #2e2721;
+  --ink: #fdf6ec;
+  --muted: #aa9d90;
+  --accent: #ff5a1f;
+  --accent-2: #ffd166;
+  --on-accent: #140f0a;
+  --card-radius: 0.5rem;
+  color-scheme: dark;
+}
+
+/* Index shell */
+.theme-index {
+  --bg: #0a0a0c;
+  --surface: #121216;
+  --surface-2: #17171d;
+  --line: #26262e;
+  --ink: #f4f4f6;
+  --muted: #9292a0;
+  --accent: #f4f4f6;
+  --accent-2: #8f73ff;
+  --on-accent: #0a0a0c;
+  --card-radius: 1rem;
+  color-scheme: dark;
+}
+
+/* Per-concept heading typography. Kept here rather than repeated on every
+   section so the shared SectionHeading component stays concept-agnostic. */
+.theme-ledgerly :is(h1, h2):not(footer h2) {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.theme-draftwise :is(h1, h2):not(footer h2) {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* Decorative elements sit outside their container on purpose; this stops
+     any of them turning into a horizontal scrollbar on narrow screens. */
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal
+
+   The hidden class is applied by the Reveal component after mount, and only
+   to elements sitting below the fold. Nothing is hidden in the
+   server-rendered HTML, so first paint always shows real content and a
+   failed bundle costs nothing.
+--------------------------------------------------------------------------- */
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98),
+    transform 0.5s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+
+.reveal-hidden.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Keyboard focus stays visible; pointer focus does not. */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.balance {
+  text-wrap: balance;
 }
