@@ -89,3 +89,37 @@ npm run build && npx next start -p 4321
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 ·
 statically generated · deployed on Vercel.
+
+## The services page
+
+`/hire` is the one route here that is not a concept. It is the client-facing
+services site: positioning, case studies, published fixed prices in USD and
+INR, process, and a working enquiry form.
+
+Its performance claims are gated rather than asserted:
+
+```bash
+npm run build
+npx next start -p 4321
+npm run lighthouse     # fails if any desktop category drops below 100
+```
+
+The enquiry form posts to `/api/enquiry`, which forwards to whatever
+`ENQUIRY_WEBHOOK_URL` points at — in practice the SmartFlow intake, which
+handles validation, duplicate checking, the Sheets write, the customer
+acknowledgement, and the owner alert. With the variable unset the route
+returns 503 and the form tells the visitor to email instead, because a form
+that looks like it sent and did not is worse than no form at all.
+
+```bash
+# .env.local
+ENQUIRY_WEBHOOK_URL=https://your-n8n-host/webhook/enquiry
+```
+
+## Generated assets
+
+`public/case-studies/clinic/clinic-hero-unoptimized.jpg` is a 5.9 MB image
+produced by `scripts/make-heavy-image.mjs`. It is committed rather than
+generated at build time because the "before" page in the clinic case study
+needs it in production, and because the measurements quoted in that case study
+only hold if the asset is byte-for-byte the one that was measured.

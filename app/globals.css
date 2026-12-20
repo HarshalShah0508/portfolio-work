@@ -85,6 +85,59 @@
   color-scheme: dark;
 }
 
+/* Northbridge Tools — B2B hardware. Steel and a single working green;
+   nothing on the page is trying to be charming. */
+.theme-northbridge {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f6f8;
+  --line: #dde3e9;
+  --ink: #101922;
+  --muted: #51606e;
+  --accent: #0f5132;
+  --accent-2: #1f6f9c;
+  --on-accent: #ffffff;
+  --card-radius: 0.5rem;
+  color-scheme: light;
+}
+
+/* Thirty-Two Dental — the redesign half of the clinic case study. Calm,
+   high-contrast, and warm enough not to read as a hospital. */
+.theme-clinic {
+  --bg: #fdfcfa;
+  --surface: #ffffff;
+  --surface-2: #f1f6f4;
+  --line: #dfe7e4;
+  --ink: #13211d;
+  --muted: #4e5e59;
+  --accent: #116551;
+  --accent-2: #9a5b18;
+  --on-accent: #ffffff;
+  --card-radius: 1.125rem;
+  color-scheme: light;
+}
+
+/* Hire — the services site, the SmartFlow case study, and the clinic case
+   study. These three are mine; the client builds stay light because they are
+   pretending to belong to somebody else. */
+.theme-hire {
+  --bg: #08090c;
+  --surface: #0f1117;
+  --surface-2: #14161e;
+  --line: #23262f;
+  --ink: #f3f4f7;
+  --muted: #9ba1b0;
+  /* The accent is lighter than a light-theme blue would be, because it has to
+     work twice: as a button fill carrying near-black label text, and as link
+     text sitting directly on #08090c. A mid blue passes the first and fails
+     the second at 2.8:1. This clears 7:1 both ways. */
+  --accent: #6f9bff;
+  --accent-2: #38d9c0;
+  --on-accent: #08090c;
+  --card-radius: 0.875rem;
+  color-scheme: dark;
+}
+
 /* Index shell */
 .theme-index {
   --bg: #0a0a0c;

@@ -13,12 +13,15 @@ export function Nav({
   links,
   cta,
   ctaHref = "#cta",
+  secondary = "Sign in",
 }: {
   brand: string;
   mark: React.ReactNode;
   links: NavLink[];
   cta: string;
   ctaHref?: string;
+  /** Quiet link beside the CTA. Pass null to drop it. */
+  secondary?: string | null;
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -73,12 +76,14 @@ export function Nav({
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <a
-              href="#cta"
-              className="text-sm text-muted transition-colors hover:text-ink"
-            >
-              Sign in
-            </a>
+            {secondary ? (
+              <a
+                href="#cta"
+                className="text-sm text-muted transition-colors hover:text-ink"
+              >
+                {secondary}
+              </a>
+            ) : null}
             <Button href={ctaHref}>{cta}</Button>
           </div>
 

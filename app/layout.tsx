@@ -38,16 +38,16 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://saas-landing-concepts.vercel.app"),
   title: {
-    default: "SaaS Landing Page Concepts — React & Next.js",
-    template: "%s — Landing Page Concepts",
+    default: "Harshal Shah — landing pages, websites, automations, chatbots",
+    template: "%s — Harshal Shah",
   },
   description:
-    "Three original SaaS landing page concepts built in Next.js and Tailwind CSS. Hand-written components, no page builders, 90+ Lighthouse.",
+    "I design and build landing pages that score 100 on Lighthouse and are written to convert, then wire up the automations and chatbots behind them. Fixed prices, published.",
   openGraph: {
     type: "website",
-    title: "SaaS Landing Page Concepts — React & Next.js",
+    title: "Harshal Shah — landing pages, automations, chatbots",
     description:
-      "Three original SaaS landing page concepts built in Next.js and Tailwind CSS.",
+      "Landing pages that score 100 on Lighthouse and are written to convert. Fixed prices, published.",
   },
 };
 

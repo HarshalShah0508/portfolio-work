@@ -9,7 +9,29 @@ import puppeteer from "puppeteer";
 
 const BASE = process.env.BASE ?? "http://localhost:4321";
 const OUT = "out-audit";
-const routes = ["/", "/pulsegrid", "/ledgerly", "/draftwise"];
+// /work/thirtytwo-dental/before is deliberately pinned to 980px and is
+// excluded on purpose — being wider than a phone viewport is the fault the
+// case study measures.
+const routes = [
+  "/",
+  "/pulsegrid",
+  "/ledgerly",
+  "/draftwise",
+  "/concepts",
+  "/work/thirtytwo-dental",
+  "/work/thirtytwo-dental/case-study",
+  "/work/northbridge",
+  "/work/northbridge/equipment",
+  "/work/northbridge/pricing",
+  "/work/northbridge/about",
+  "/work/northbridge/notes",
+  "/work/northbridge/notes/why-we-have-no-phone-number",
+  "/work/northbridge/contact",
+  "/work/smartflow",
+  "/work/grounded-chatbot",
+  "/work/hotseat",
+  "/work/cat-prep",
+];
 const widths = [
   { name: "mobile", width: 390, height: 844, dsf: 2 },
   { name: "tablet", width: 768, height: 1024, dsf: 2 },
@@ -72,11 +94,13 @@ for (const vp of widths) {
     if (overflow || report.offenders.length) problems += 1;
 
     console.log(
-      `${overflow || report.offenders.length ? "FAIL" : "ok  "} ${vp.name.padEnd(8)} ${route.padEnd(11)} viewport=${report.docWidth} scroll=${report.scrollWidth}`,
+      `${overflow || report.offenders.length ? "FAIL" : "ok  "} ${vp.name.padEnd(8)} ${route.padEnd(36)} viewport=${report.docWidth} scroll=${report.scrollWidth}`,
     );
     for (const o of report.offenders) console.log(`        ↳ ${o}`);
 
-    const slug = route === "/" ? "index" : route.slice(1);
+    // Nested routes would otherwise try to write into a directory that does
+    // not exist, so flatten the path into the filename.
+    const slug = route === "/" ? "index" : route.slice(1).replace(/\//g, "-");
     await page.screenshot({
       path: `${OUT}/${vp.name}-${slug}.png`,
       fullPage: vp.name !== "desktop",

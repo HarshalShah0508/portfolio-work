@@ -9,7 +9,9 @@
     "lint": "eslint",
     "audit": "node scripts/audit.mjs",
     "gallery": "node scripts/shoot.mjs",
-    "casestudy": "node scripts/casestudy.mjs"
+    "casestudy": "node scripts/casestudy.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "shots": "node scripts/shots.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

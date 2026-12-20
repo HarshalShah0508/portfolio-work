@@ -8,11 +8,16 @@ export function Footer({
   mark,
   tagline,
   columns,
+  note,
+  back = { href: "/concepts", label: "← All concepts" },
 }: {
   brand: string;
   mark: React.ReactNode;
   tagline: string;
   columns: FooterColumn[];
+  /** Replaces the fictional-product disclaimer. */
+  note?: string;
+  back?: { href: string; label: string } | null;
 }) {
   return (
     <footer className="border-t border-line bg-surface">
@@ -53,14 +58,16 @@ export function Footer({
 
         <div className="flex flex-col gap-2 border-t border-line py-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            {brand} is a fictional product, designed and built as a portfolio
-            concept.
+            {note ??
+              `${brand} is a fictional product, designed and built as a portfolio concept.`}
           </p>
-          <p>
-            <Link href="/" className="transition-colors hover:text-ink">
-              ← All concepts
-            </Link>
-          </p>
+          {back ? (
+            <p>
+              <Link href={back.href} className="transition-colors hover:text-ink">
+                {back.label}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </Container>
     </footer>
