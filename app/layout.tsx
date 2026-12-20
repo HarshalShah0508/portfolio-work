@@ -36,7 +36,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saas-landing-concepts.vercel.app"),
+  metadataBase: new URL("https://harshalshah.vercel.app"),
   title: {
     default: "Harshal Shah — landing pages, websites, automations, chatbots",
     template: "%s — Harshal Shah",
