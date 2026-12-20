@@ -18,6 +18,31 @@ import { cn } from "@/lib/cn";
 
 type State = "idle" | "sending" | "sent" | "error";
 
+/**
+ * Build a mailto: carrying everything the visitor already typed.
+ *
+ * When the intake webhook is not configured the server answers 503, and the
+ * old behaviour was to show the address and ask the visitor to retype their
+ * enquiry into their mail client. Most people will not. This hands them a
+ * prefilled message instead, so a lead still arrives even with no
+ * infrastructure behind the form.
+ */
+function mailtoFallback(email: string, data: Record<string, FormDataEntryValue>) {
+  const subject = `Enquiry${data.project ? `: ${String(data.project)}` : ""}`;
+  const body = [
+    `Name: ${String(data.name ?? "")}`,
+    `Email: ${String(data.email ?? "")}`,
+    data.project ? `Looking for: ${String(data.project)}` : "",
+    data.budget ? `Budget: ${String(data.budget)}` : "",
+    "",
+    String(data.message ?? ""),
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 const defaultProjects = [
   "Landing page",
   "Business website",
@@ -59,6 +84,7 @@ export function EnquiryForm({
 }) {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
+  const [mailto, setMailto] = useState("");
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -79,6 +105,7 @@ export function EnquiryForm({
           error?: string;
         };
         setError(payload.error ?? "Something went wrong.");
+        setMailto(mailtoFallback(email, data));
         setState("error");
         return;
       }
@@ -86,6 +113,7 @@ export function EnquiryForm({
       setState("sent");
     } catch {
       setError("Could not reach the server.");
+      setMailto(mailtoFallback(email, data));
       setState("error");
     }
   }
@@ -169,13 +197,19 @@ export function EnquiryForm({
       </button>
 
       {state === "error" ? (
-        <p role="alert" className="text-sm leading-relaxed text-ink">
-          {error} Email me at{" "}
-          <a href={`mailto:${email}`} className="font-medium text-accent underline">
-            {email}
-          </a>{" "}
-          and it will get to me either way.
-        </p>
+        <div role="alert" className="rounded-card border border-line bg-surface-2 p-5">
+          <p className="text-sm leading-relaxed text-ink">{error}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Nothing you typed is lost — this opens your mail app with the whole
+            enquiry already written out. Or write to {email} directly.
+          </p>
+          <a
+            href={mailto}
+            className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-on-accent transition-opacity hover:opacity-90"
+          >
+            Send it by email instead
+          </a>
+        </div>
       ) : null}
     </form>
   );
