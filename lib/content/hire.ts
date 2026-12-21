@@ -33,7 +33,7 @@ export const hero = {
   badge: "Available for new work",
   title: "A website your customers can actually use, from ₹5,000.",
   blurb:
-    "Built from scratch, not a template — fast on a phone, with your number one tap away and the enquiries it brings in answered automatically. Fixed price, agreed before I start.",
+    "Built from scratch, not a template — fast on a phone, with your number one tap away and, if you want it, the enquiries it brings in answered automatically. Fixed price, agreed before I start.",
   primary: "Start a project",
   secondary: "See the work",
   note: "Prices below · 7–10 days from brief to live",

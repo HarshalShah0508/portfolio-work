@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: "Harshal Shah — websites for small businesses, from ₹5,000",
   description:
-    "Websites built from scratch for small businesses — fast on a phone, with your number one tap away and the enquiries answered automatically. Fixed prices, published, live in about ten days.",
+    "Websites built from scratch for small businesses — fast on a phone, with your number one tap away and, if you want it, the enquiries answered automatically. Fixed prices, published, live in about ten days.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
