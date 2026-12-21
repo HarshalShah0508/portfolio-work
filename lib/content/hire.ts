@@ -244,8 +244,8 @@ export const packages: Package[] = [
   {
     name: "Landing page",
     blurb: "One page, copy to deploy.",
-    usd: 600,
-    inr: 20000,
+    usd: 300,
+    inr: 5000,
     features: [
       "Copywriting and design",
       "Built in Next.js, statically generated",
@@ -258,9 +258,8 @@ export const packages: Package[] = [
   {
     name: "Landing page + automation",
     blurb: "The page, plus the pipeline behind it.",
-    usd: 1100,
-    inr: 35000,
-    featured: true,
+    usd: 450,
+    inr: 15000,
     features: [
       "Everything in Landing page",
       "Enquiry validation and duplicate checking",
@@ -273,8 +272,9 @@ export const packages: Package[] = [
   {
     name: "Business website",
     blurb: "Three to five pages, SEO included.",
-    usd: 1500,
-    inr: 45000,
+    usd: 500,
+    inr: 18000,
+    featured: true,
     features: [
       "Home, services, about, pricing, contact",
       "Blog or updates section",
@@ -287,8 +287,8 @@ export const packages: Package[] = [
   {
     name: "Document chatbot",
     blurb: "Grounded answers from your own docs.",
-    usd: 900,
-    inr: 30000,
+    usd: 450,
+    inr: 15000,
     unit: "setup",
     features: [
       "Ingests your PDFs and site pages",
@@ -301,8 +301,8 @@ export const packages: Package[] = [
   {
     name: "Maintenance",
     blurb: "Kept running, kept current.",
-    usd: 150,
-    inr: 6000,
+    usd: 90,
+    inr: 3000,
     unit: "month",
     features: [
       "Hosting and uptime monitoring",
