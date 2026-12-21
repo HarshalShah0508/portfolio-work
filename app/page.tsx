@@ -20,15 +20,15 @@ import {
 } from "@/lib/content/hire";
 
 export const metadata: Metadata = {
-  title: "Harshal Shah — landing pages, websites, automations and chatbots",
+  title: "Harshal Shah — websites for small businesses, from ₹5,000",
   description:
-    "I design and build landing pages that score 100 across all four Lighthouse categories and are written to convert, then wire up the automations and chatbots behind them. Fixed prices, 7-10 day delivery.",
+    "Websites built from scratch for small businesses — fast on a phone, with your number one tap away and the enquiries answered automatically. Fixed prices, published, live in about ten days.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Harshal Shah — landing pages, automations, chatbots",
+    title: "Harshal Shah — websites for small businesses, from ₹5,000",
     description:
-      "Landing pages that score 100 on Lighthouse and are written to convert. Fixed prices, published.",
+      "A website your customers can actually use. Built from scratch, fixed price, live in about ten days.",
   },
 };
 

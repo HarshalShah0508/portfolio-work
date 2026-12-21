@@ -38,16 +38,16 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://harshalshah.vercel.app"),
   title: {
-    default: "Harshal Shah — landing pages, websites, automations, chatbots",
+    default: "Harshal Shah — websites for small businesses, from ₹5,000",
     template: "%s — Harshal Shah",
   },
   description:
-    "I design and build landing pages that score 100 on Lighthouse and are written to convert, then wire up the automations and chatbots behind them. Fixed prices, published.",
+    "Websites built from scratch for small businesses — fast on a phone, with your number one tap away. Fixed prices, published, live in about ten days.",
   openGraph: {
     type: "website",
-    title: "Harshal Shah — landing pages, automations, chatbots",
+    title: "Harshal Shah — websites for small businesses, from ₹5,000",
     description:
-      "Landing pages that score 100 on Lighthouse and are written to convert. Fixed prices, published.",
+      "A website your customers can actually use. Built from scratch, fixed price, live in about ten days.",
   },
 };
 
