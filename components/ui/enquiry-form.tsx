@@ -53,10 +53,10 @@ const defaultProjects = [
 ];
 
 const defaultBudgets = [
-  "Under $500 / ₹20k",
-  "$500–1,500 / ₹20k–50k",
-  "$1,500–3,000 / ₹50k–1L",
-  "Over $3,000 / ₹1L+",
+  "Under $300 / ₹5k",
+  "$300–500 / ₹5k–18k",
+  "$500–1,000 / ₹18k–40k",
+  "Over $1,000 / ₹40k+",
   "Need a recommendation",
 ];
 

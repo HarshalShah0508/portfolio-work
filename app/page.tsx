@@ -6,7 +6,6 @@ import { Footer } from "@/components/ui/footer";
 import { Card, Container, Section, SectionHeading } from "@/components/ui/layout";
 import { Nav } from "@/components/ui/nav";
 import { Reveal } from "@/components/ui/reveal";
-import { EnquiryForm } from "@/components/ui/enquiry-form";
 import { ServicePricing } from "@/components/hire/pricing";
 import {
   caseStudies,
@@ -330,6 +329,17 @@ export default function Hire() {
                 </dd>
               </div>
               <div>
+                <dt className="font-medium text-ink">Phone and WhatsApp</dt>
+                <dd className="mt-1">
+                  <a
+                    href={`tel:${contact.tel}`}
+                    className="text-muted transition-colors hover:text-accent"
+                  >
+                    {contact.phone}
+                  </a>
+                </dd>
+              </div>
+              <div>
                 <dt className="font-medium text-ink">Code</dt>
                 <dd className="mt-1">
                   <a
@@ -352,8 +362,41 @@ export default function Hire() {
             </dl>
           </div>
 
-          <Card className="p-7 sm:p-9">
-            <EnquiryForm email={contact.email} />
+          <Card className="flex flex-col justify-center gap-6 p-7 sm:p-9">
+            <div>
+              <h3 className="text-lg font-semibold text-ink">
+                No form. Just write or ring.
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Send the link to your current site and a line about what is
+                wrong with it. I usually reply with something specific about
+                the page itself rather than a calendar link.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button
+                href={`mailto:${contact.email}?subject=${encodeURIComponent("Website enquiry")}`}
+                size="lg"
+                className="flex-1"
+              >
+                Email me
+              </Button>
+              <Button
+                href={contact.whatsapp}
+                variant="secondary"
+                size="lg"
+                className="flex-1"
+              >
+                WhatsApp
+              </Button>
+            </div>
+
+            <p className="text-sm leading-relaxed text-muted">
+              Or call {contact.phone} between 10am and 8pm IST. If I do not
+              pick up I am on another call — send a message and I will ring
+              back the same day.
+            </p>
           </Card>
         </div>
       </Section>

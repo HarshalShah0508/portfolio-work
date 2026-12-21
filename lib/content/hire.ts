@@ -13,8 +13,11 @@ export const contact = {
   name: "Harshal Shah",
   email: "harshal05shah@gmail.com",
   github: "https://github.com/HarshalShah0508",
-  // TODO: fill these in before the site goes out in any email.
-  whatsapp: "",
+  // Dialable and tappable. `phone` is what a visitor reads, `tel` and
+  // `whatsapp` are what their phone needs — the same number in three shapes.
+  phone: "+91 99668 13162",
+  tel: "+919966813162",
+  whatsapp: "https://wa.me/919966813162",
   city: "",
 };
 
