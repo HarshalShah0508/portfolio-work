@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
-import type { Package } from "@/lib/content/hire";
+import { usdFor, type Package } from "@/lib/content/hire";
 
 /**
  * Service pricing with a currency switch.
@@ -11,11 +11,15 @@ import type { Package } from "@/lib/content/hire";
  * Deliberately not the shared `Pricing` component: that one models SaaS
  * subscription plans (monthly/annual for the same product). These are
  * one-off project prices in two currencies, which is a different shape.
+ *
+ * INR is the default and the real price — these are the figures quoted on
+ * calls here. The dollar column is derived from the rupee one by `usdFor`
+ * rather than stored, so the two cannot drift apart when one is edited.
  */
 
 const currencies = {
-  usd: { label: "USD", symbol: "$", format: (n: number) => n.toLocaleString("en-US") },
   inr: { label: "INR", symbol: "₹", format: (n: number) => n.toLocaleString("en-IN") },
+  usd: { label: "USD", symbol: "$", format: (n: number) => n.toLocaleString("en-US") },
 } as const;
 
 type CurrencyKey = keyof typeof currencies;
@@ -38,7 +42,7 @@ function Check() {
 }
 
 export function ServicePricing({ packages }: { packages: Package[] }) {
-  const [currency, setCurrency] = useState<CurrencyKey>("usd");
+  const [currency, setCurrency] = useState<CurrencyKey>("inr");
   const active = currencies[currency];
 
   return (
@@ -93,7 +97,7 @@ export function ServicePricing({ packages }: { packages: Package[] }) {
             <p className="mt-6 flex items-baseline gap-1.5">
               <span className="font-mono text-4xl font-semibold tracking-tight text-ink tabular-nums">
                 {active.symbol}
-                {active.format(currency === "usd" ? pkg.usd : pkg.inr)}
+                {active.format(currency === "usd" ? usdFor(pkg.inr) : pkg.inr)}
               </span>
               {pkg.unit ? (
                 <span className="text-sm text-muted">/ {pkg.unit}</span>

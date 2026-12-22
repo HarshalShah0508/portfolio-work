@@ -233,10 +233,25 @@ export const services: Service[] = [
   },
 ];
 
+/**
+ * Rupees per dollar for the published prices.
+ *
+ * Not the market FX rate, and not trying to be. INR is the real price —
+ * these are the figures quoted on calls in Ahmedabad — and the dollar
+ * figure is derived from it so the two can never drift apart. Raise the
+ * divisor to lower the dollar prices.
+ */
+export const INR_PER_USD = 40;
+
+/** The dollar price for a rupee price, rounded to something sayable. */
+export function usdFor(inr: number): number {
+  const raw = inr / INR_PER_USD;
+  return raw >= 100 ? Math.round(raw / 5) * 5 : Math.round(raw);
+}
+
 export type Package = {
   name: string;
   blurb: string;
-  usd: number;
   inr: number;
   unit?: string;
   features: string[];
@@ -247,7 +262,6 @@ export const packages: Package[] = [
   {
     name: "Landing page",
     blurb: "One page, copy to deploy.",
-    usd: 300,
     inr: 5000,
     features: [
       "Copywriting and design",
@@ -261,7 +275,6 @@ export const packages: Package[] = [
   {
     name: "Landing page + automation",
     blurb: "The page, plus the pipeline behind it.",
-    usd: 450,
     inr: 15000,
     features: [
       "Everything in Landing page",
@@ -275,7 +288,6 @@ export const packages: Package[] = [
   {
     name: "Business website",
     blurb: "Three to five pages, SEO included.",
-    usd: 500,
     inr: 18000,
     featured: true,
     features: [
@@ -290,7 +302,6 @@ export const packages: Package[] = [
   {
     name: "Document chatbot",
     blurb: "Grounded answers from your own docs.",
-    usd: 450,
     inr: 15000,
     unit: "setup",
     features: [
@@ -304,7 +315,6 @@ export const packages: Package[] = [
   {
     name: "Maintenance",
     blurb: "Kept running, kept current.",
-    usd: 90,
     inr: 3000,
     unit: "month",
     features: [
@@ -367,6 +377,6 @@ export const faq: FaqItem[] = [
   },
   {
     q: "Do you take on work outside India?",
-    a: "Yes — most of it. Prices are listed in both USD and INR above. I work asynchronously and keep a few hours of overlap with US and European time zones for calls.",
+    a: "Yes — most of it. Prices are listed in INR above, with a USD equivalent behind the toggle. I work asynchronously and keep a few hours of overlap with US and European time zones for calls.",
   },
 ];
